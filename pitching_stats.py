@@ -87,7 +87,6 @@ def move_column(df, colname, position):
 
 df_uri = df[df["PitcherTeam"] == "RHO_RAM"].copy()
 
-# Parse dates so they can be filtered
 df_uri["GameDate"] = pd.to_datetime(df_uri["Date"], format="mixed", errors="coerce").dt.date
 min_date = df_uri["GameDate"].min()
 max_date = df_uri["GameDate"].max()
@@ -130,7 +129,6 @@ if df_filtered.empty:
 else:
     dfp = uri_pitchers_report(df_filtered.drop(columns="GameDate"))
     dfps = dfp.sort_values("Pitcher", ascending=True)
-    # Size the table to fit its rows (about 35px per row, plus the header row)
     table_height = (len(dfps) + 1) * 35 + 3
     st.dataframe(dfps, hide_index=True, height=table_height)
 st.set_page_config(layout="wide")
