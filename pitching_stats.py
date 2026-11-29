@@ -97,10 +97,10 @@ with col1:
     st.header("Pitching Statistics")
 with col2:
     st.markdown("**Filter by Date**")
-    use_range = st.session_state.get("use_range", False)
-
+    if "use_range" not in st.session_state:
+        st.session_state["use_range"] = True    
+    use_range = st.session_state["use_range"]
     if not use_range:
-        # Plain one-date picker, so no empty second date is shown
         single = st.date_input(
             "Date",
             value=max_date,
@@ -118,11 +118,9 @@ with col2:
         if len(date_sel) == 2:
             start_date, end_date = date_sel
         elif len(date_sel) == 1:
-            # Only the start date picked so far
             start_date = end_date = date_sel[0]
         else:
             start_date, end_date = min_date, max_date
-
     st.checkbox("Filter by date range", key="use_range")
 
 df_filtered = df_uri[(df_uri["GameDate"] >= start_date) & (df_uri["GameDate"] <= end_date)]
